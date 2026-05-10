@@ -1,0 +1,295 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-gap: 32px;
+  padding-left: 32px;
+  padding-right: 32px;
+  align-items: flex-start;
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+/* Card Styles */
+.card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: #333;
+}
+
+.card-content {
+  padding: 24px;
+}
+
+/* Form Styles */
+form {
+  padding-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+  }
+
+  &:hover:not(:focus) {
+    border-color: #999;
+  }
+
+  &::placeholder {
+    color: #aaa;
+  }
+
+  /* TODO 3: Investigate why the error styles aren't being applied
+
+  You fixed the error display timing in TODO 2. But notice the input field doesn't
+  turn red when invalid - the CSS styles below should make that happen!
+
+  The styles below target:
+  - .ng-invalid.ng-touched - Invalid field that has been visited
+  - .ng-invalid.ng-dirty - Invalid field that has been modified
+
+  Your task:
+  1. Run the application
+  2. Tab through the conference name field (touch it without entering a value)
+  3. Notice: The error message appears, but the input border stays gray (not red!)
+  4. Open browser DevTools and inspect the input element
+  5. Look at its CSS classes - you'll see NO ng-* classes at all!
+
+  The problem:
+  Unlike Angular Reactive Forms, Signal Forms do NOT automatically add status classes
+  (ng-valid, ng-invalid, ng-touched, ng-dirty, etc.) to form elements.
+
+  This is by design - it gives you control over what classes are applied.
+  But it means you need to configure Signal Forms to enable these classes.
+
+  NEXT: Continue with TODO 4 in `app.config.ts` to enable status classes globally.
+  */
+
+  /* Invalid state styles */
+  &.ng-invalid.ng-touched,
+  &.ng-invalid.ng-dirty {
+    border-color: #d32f2f;
+
+    &:focus {
+      border-color: #d32f2f;
+      box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+    }
+  }
+
+  /* Alternative invalid state styles with modern prefix */
+  &.conference-style-ng-invalid.conference-style-ng-touched,
+  &.conference-style-ng-invalid.conference-style-ng-dirty {
+    border-color: #f57c00;
+    border-width: 2px;
+    background-color: #fff3e0;
+
+    &:focus {
+      border-color: #ef6c00;
+      box-shadow: 0 0 0 4px rgba(245, 124, 0, 0.15);
+      background-color: #ffffff;
+    }
+  }
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-hints {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: #666;
+  display: inline-block;
+}
+
+.form-hint-end {
+  margin-left: auto;
+}
+
+.form-error {
+  font-size: 12px;
+  color: #d32f2f;
+  margin-top: -4px;
+}
+
+/* Checkbox Styles */
+.form-field-checkbox {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.form-checkbox {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #1976d2;
+  border-radius: 4px;
+
+  &:focus {
+    outline: 2px solid rgba(25, 118, 210, 0.3);
+    outline-offset: 2px;
+  }
+}
+
+.checkbox-text {
+  margin-left: 12px;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Date Row */
+.date-row {
+  display: flex;
+  gap: 32px;
+
+  .form-field {
+    flex: 1;
+  }
+}
+
+/* Button Styles */
+.actions {
+  display: flex;
+  justify-content: end;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  }
+
+  &:focus {
+    outline: 2px solid rgba(25, 118, 210, 0.3);
+    outline-offset: 2px;
+  }
+}
+
+.btn-primary {
+  background-color: #1976d2;
+  color: #ffffff;
+
+  &:hover {
+    background-color: #1565c0;
+  }
+
+  &:active {
+    background-color: #0d47a1;
+  }
+}
+
+.btn-secondary {
+  background-color: #f5f5f5;
+  color: #333;
+  border: 1px solid #d0d0d0;
+
+  &:hover {
+    background-color: #e0e0e0;
+  }
+
+  &:active {
+    background-color: #d0d0d0;
+  }
+}
+
+/* Code Blocks Container */
+.code-blocks-container {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-self: flex-start;
+}
+
+::ng-deep body.dark-theme input,
+::ng-deep body.dark-theme textarea
+{
+  background-color: #424242 !important;
+  color: #e0e0e0 !important;
+  border-color: #616161 !important;
+}
+
+::ng-deep body.dark-theme mat-card h2,
+::ng-deep body.dark-theme mat-card form span,
+::ng-deep body.dark-theme mat-card form label {
+  color: white !important;
+}

@@ -1,0 +1,19 @@
+.row {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 16px;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 16px;
+  margin-bottom: 32px;
+}

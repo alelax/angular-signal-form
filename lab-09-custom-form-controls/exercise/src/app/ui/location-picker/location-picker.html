@@ -1,0 +1,70 @@
+<mat-form-field appearance="outline" style="width: 100%">
+  <mat-label>Location</mat-label>
+
+  <!-- TODO 10: Mark as touched when the user blurs the input field
+
+  You handled touched state on map click in TODO 10. But users can also interact
+  with the text input - we need to mark as touched when they blur (leave) the input.
+
+  The standard "touched" behavior for form fields is:
+  - User focuses the field (clicks or tabs into it)
+  - User leaves the field (clicks elsewhere or tabs away)
+  - Field becomes "touched"
+
+  Your task:
+  Add a (blur) event binding to the input that sets touched to true.
+
+  Implementation:
+  Add (blur)="touched.set(true)" to the input element
+
+  Test the complete flow:
+  1. Run the application: npm start
+  2. Toggle "Online conference" OFF
+  3. Click in the location input, then click elsewhere (blur it)
+  4. The "required" error should now appear!
+  5. Type a location - the map should update and value should sync
+
+  CONGRATULATIONS! You've built a fully functional custom form control!
+
+  Key takeaways:
+  - Implement FormValueControl<T> interface to integrate with Signal Forms
+  - Use model() for value to allow two-way binding
+  - Optionally add touched/dirty models for better UX
+  - Update touched on blur, dirty on value change
+  -->
+  <input
+    #addressInput
+    matInput
+    [value]="value()"
+    (input)="onAddressInput($any($event.target).value)"
+    [matAutocomplete]="auto"
+    placeholder="Type an address..."
+  />
+
+  @if (loading()) {
+  <mat-icon matSuffix>hourglass_top</mat-icon>
+  } @else {
+  <mat-icon matSuffix>place</mat-icon>
+  }
+
+  <mat-autocomplete
+    #auto="matAutocomplete"
+    autoActiveFirstOption
+    [displayWith]="displaySuggestion"
+    (optionSelected)="onSelectSuggestion($event)"
+  >
+    @for (suggestion of suggestions(); track suggestion.place_id) {
+    <mat-option [value]="suggestion">
+      {{ suggestion.display_name }}
+    </mat-option>
+    } @if (!loading() && suggestions().length === 0 && value().trim().length >= 3) {
+    <mat-option disabled>No results</mat-option>
+    }
+  </mat-autocomplete>
+</mat-form-field>
+
+<div #mapEl class="map"></div>
+
+<div class="hint">
+  Click on the map to fill the address. Or type an address and pick a suggestion to drop a pin.
+</div>

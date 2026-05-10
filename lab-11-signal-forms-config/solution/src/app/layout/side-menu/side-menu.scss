@@ -1,0 +1,41 @@
+:host {
+  width: 60px;
+}
+
+aside {
+  display: flex;
+  align-items: center;
+  padding-top: 32px;
+  gap: 32px;
+
+  flex-direction: column;
+  background: -webkit-linear-gradient(bottom, #fa2b91, #ac24f3);
+  width: 64px;
+  height: 100%;
+
+  mat-icon {
+    color: white;
+
+    &:hover {
+      cursor: pointer;
+    }
+  }
+}
+
+a[mat-icon-button] {
+  border-radius: 50%;
+  background: transparent;
+  transition: background 150ms ease;
+}
+
+a[mat-icon-button].active {
+  background: white;
+}
+
+a[mat-icon-button] mat-icon {
+  color: white;
+}
+
+a[mat-icon-button].active mat-icon {
+  color: black;
+}

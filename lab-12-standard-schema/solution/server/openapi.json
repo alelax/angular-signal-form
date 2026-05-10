@@ -1,0 +1,132 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Conference API", "version": "1.0.0" },
+  "paths": {
+    "/conferences": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "List conferences",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Conference" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ConferenceCreate" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Conference" }
+              }
+            }
+          },
+          "422": { "description": "Business validation error" }
+        }
+      }
+    },
+    "/conferences/name-availability": {
+      "get": {
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Name availability result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "valid": { "type": "boolean" },
+                    "code": { "type": "string" },
+                    "message": { "type": "string" }
+                  },
+                  "required": ["valid", "message"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Conference": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string", "minLength": 3, "maxLength": 30 },
+          "date": {
+            "type": "object",
+            "properties": {
+              "start": { "type": "string", "format": "date-time" },
+              "end": { "type": "string", "format": "date-time" }
+            },
+            "required": ["start", "end"]
+          },
+          "online": { "type": "boolean" },
+          "location": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "description": { "type": "string" }
+        },
+        "required": [
+          "id",
+          "name",
+          "date",
+          "online",
+          "location",
+          "url",
+          "description"
+        ]
+      },
+      "ConferenceCreate": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "minLength": 3, "maxLength": 30 },
+          "date": {
+            "type": "object",
+            "properties": {
+              "start": { "type": "string", "format": "date-time" },
+              "end": { "type": "string", "format": "date-time" }
+            },
+            "required": ["start", "end"]
+          },
+          "online": { "type": "boolean" },
+          "location": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "description": { "type": "string" }
+        },
+        "required": [
+          "name",
+          "date",
+          "online",
+          "location",
+          "url",
+          "description"
+        ]
+      }
+    }
+  }
+}

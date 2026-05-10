@@ -1,0 +1,255 @@
+:host {
+  display: block;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+@media (max-width: 599px) {
+  :host {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+mat-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+::ng-deep .mat-mdc-card-header-text {
+  width: 100% !important;
+}
+
+.conferences__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-block: 1rem 2rem;
+  flex-wrap: wrap;
+}
+
+.card__title__and__subtitle {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+h1 {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  padding: 0;
+}
+
+.card {
+  list-style: none;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--mat-sys-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  will-change: transform;
+}
+
+.card__media {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+
+.online-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f2f2f2, #e6e6e6);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+  color: #757575;
+}
+
+.online-media .material-icons {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1;
+  text-shadow: none;
+}
+
+.card__content {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.card__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+}
+.card__subtitle {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.9rem;
+}
+.card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  color: var(--md-sys-color-on-surface-variant);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.badge {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1;
+  border: 1px solid rgba(30, 60, 145, 0.18);
+  background: rgba(192, 219, 254, 0.55);
+  color: #1e3c91;
+  width: fit-content;
+}
+
+/* Responsive tweaks */
+@media (max-width: 959px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+}
+@media (max-width: 599px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  mat-card-title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .badge {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+
+/**
+  Additional styles for improved schedule presentation and accessibility
+*/
+
+/* Status messages */
+.status {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--mat-sys-surface);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+.status--error {
+  border-color: color-mix(in oklab, var(--md-sys-color-error) 40%, transparent);
+  background: color-mix(in oklab, var(--md-sys-color-error-container) 25%, transparent);
+  color: var(--md-sys-color-on-error-container);
+}
+
+/* Card interactive states */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-1px);
+  border-color: color-mix(
+    in oklab,
+    var(--md-sys-color-primary) 30%,
+    var(--md-sys-color-outline-variant)
+  );
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Ensure visible focus for inner interactive elements */
+a[matMiniFab]:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--md-sys-color-primary) 60%, transparent);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* Schedule block */
+.schedule {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--md-sys-color-outline-variant);
+}
+
+.schedule__heading {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.schedule__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.schedule__item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: start;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 60%, transparent);
+}
+.schedule__item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.schedule__time {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.85rem;
+  color: var(--md-sys-color-on-surface);
+  background: color-mix(in oklab, var(--md-sys-color-primary) 6%, transparent);
+  border: 1px solid
+    color-mix(in oklab, var(--md-sys-color-primary) 18%, var(--md-sys-color-outline-variant));
+  padding: 6px 10px;
+  border-radius: 999px;
+  width: max-content;
+}
+
+.schedule__title {
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+.schedule__info {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.schedule__desc {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.92rem;
+}
+
+/* Responsive adjustments for schedule */
+@media (max-width: 599px) {
+  .schedule__item {
+    grid-template-columns: 1fr;
+  }
+  .schedule__info {
+    grid-column: 1 / -1;
+  }
+}

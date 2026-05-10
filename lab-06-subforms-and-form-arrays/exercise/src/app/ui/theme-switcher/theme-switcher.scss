@@ -1,0 +1,39 @@
+:host {
+  position: relative;
+  height: 30px;
+  width: 60px;
+  cursor: pointer;
+  margin-left: 20px;
+  margin-right: 28px;
+
+  border-radius: 50px;
+  background-size: contain;
+
+  background: var(--mat-sys-surface-variant);
+
+  &.light {
+    .thumb {
+      background: url('../../../../public/theme-switcher/sun.webp') no-repeat;
+      background-size: cover;
+      transform: translateX(24px);
+    }
+  }
+
+  &.dark {
+    .thumb {
+      background: url('../../../../public/theme-switcher/moon.webp') no-repeat;
+      background-size: cover;
+      left: 0;
+    }
+  }
+}
+
+.thumb {
+  position: absolute;
+  top: -5px;
+  height: 40px;
+  width: 40px;
+  border-radius: 100%;
+  transition: all 250ms ease;
+  cursor: pointer;
+}

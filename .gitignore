@@ -1,0 +1,22 @@
+# Dependencies (tutti i lab, ricorsivo)
+ node_modules/
+
+ # Build output (tutti i lab, ricorsivo)
+ dist/
+ .angular/
+
+ # Environment
+ .env
+ .env.*
+
+ # OS
+ .DS_Store
+ Thumbs.db
+
+ # IDE
+ .idea/
+ .vscode/
+
+ # Logs
+ *.log
+ npm-debug.log*

@@ -1,0 +1,30 @@
+.map-wrapper {
+  display: block;
+}
+
+// The inner Leaflet container
+.map {
+  /* Fill the host (which controls aspect ratio via .card__media) */
+  height: 100%;
+  width: 100%;
+
+  /* Simplistic black & white look for the whole preview */
+  filter: grayscale(1) contrast(1.1) brightness(0.96);
+  -webkit-filter: grayscale(1) contrast(1.1) brightness(0.96);
+
+  /* Remove borders/background noise to keep it minimal */
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+
+/* Remove default Leaflet shadow to keep visuals flat */
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-marker-shadow {
+  display: none !important;
+}
+
+/* Make default marker look flatter (it will be grayscaled by the filter) */
+.leaflet-container .leaflet-marker-icon {
+  filter: grayscale(1) contrast(1.2);
+}
